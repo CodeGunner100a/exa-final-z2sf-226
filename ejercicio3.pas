@@ -1,22 +1,36 @@
 
-// ejercicio 3 (usar la carpeta "1 BASE EXAMEN NumYSeries CODE")
+{ EJERCICIO 3COPIAR ABAJO }
 
-function Ejercicioserie(n: Integer): Real;
+   function Factorial(x: Integer): Real;
 var
-  i, a, b, den, ant, aux: Integer;
+  i: Integer;
+  f: Real;
+begin
+  f := 1;
+
+  for i := 1 to x do
+    f := f * i;
+
+  Result := f;
+end;
+
+function Ejercicio3(n: Integer): Real;
+var
+  a, b, fib, den, i: Integer;
   suma, term: Real;
   sw: Boolean;
 begin
-  a := 3;
-  b := 7;
-  den := 1;
-  ant := 5;
+  a := 1;
+  b := 4;
+  den := 3;
   suma := 0;
   sw := True;
 
   for i := 1 to n do
   begin
-    term := Sqrt(a * a + b) / den;
+    fib := a;
+
+    term := (fib * den) / Factorial(i);
 
     if sw = True then
     begin
@@ -29,12 +43,10 @@ begin
       sw := True;
     end;
 
-    a := a + 1;
-    b := b + 2;
+    a := b;
+    b := fib + b;
 
-    aux := den;
-    den := ant;
-    ant := aux + ant;
+    den := den + 3;
   end;
 
   Result := suma;
@@ -42,6 +54,7 @@ end;
 
 
 
-//llamada del ejercicio 3
+{ LLAMADA 3  COPIAR ABAJO }
+            { LLAMADA 3 COPIAR ABAJO }
 
-    Edit2.Text := FloatToStr(Ejercicioserie(n));
+  Edit2.Text := FloatToStr(Ejercicio3(n));
