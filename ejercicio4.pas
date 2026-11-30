@@ -2,34 +2,51 @@
 // ejercicio 4  poo
 
     // COPIAR AQUI LA CABECERA
-    function Verificar: Boolean;
+     function Ascendente: Boolean;
 // COPIAR AQUI EL EJERCICIO POO
 
-   function NumeroNatural.Verificar: Boolean;
+function NumeroNatural.Ascendente: Boolean;
 var
-  n, d, p: Integer;
+  n, a, b: Integer;
 begin
   n := Valor;
-  p := 1;
+  b := n mod 10;
+  n := n div 10;
   Result := True;
 
   while n > 0 do
   begin
-    d := n mod 10;
+    a := n mod 10;
 
-    if (p mod 2 = 0) and (d mod 2 = 0) then
+    if a >= b then
       Result := False;
 
+    b := a;
     n := n div 10;
-    p := p + 1;
   end;
 end;
+
+
 
 //llamada del ejercicio 4
 
          // COPIAR AQUI LA LLAMADA
 
-  if Numero.Verificar then
-    Edit2.Text := 'SI SON IMPARES'
+
+  if Numero.Ascendente then
+    Edit2.Text := 'SI'
   else
-    Edit2.Text := 'NO SON IMPARES';
+    Edit2.Text := 'NO';
+
+
+
+
+
+
+
+
+
+
+
+
+    
