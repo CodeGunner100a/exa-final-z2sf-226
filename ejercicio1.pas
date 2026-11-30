@@ -1,93 +1,52 @@
 { EJERCICIO 1 COPIAR ABAJO }
 
 
-function EsPrimo(x: Integer): Boolean;
-var
-  i: Integer;
-begin
-  Result := True;
+{ EJERCICIO 1 COPIAR ABAJO }
 
-  if x < 2 then
-    Result := False
-  else
-  begin
-    for i := 2 to x - 1 do
-      if x mod i = 0 then
-        Result := False;
-  end;
-end;
-
-// Verificar si todos los digitos son primos
-
-function DigitosPrimos(n: Integer): Boolean;
-var
-  dig: Integer;
-begin
-  Result := n > 0;
-
-  while n > 0 do
-  begin
-    dig := n mod 10;
-
-    if EsPrimo(dig) = False then
-      Result := False;
-
-    n := n div 10;
-  end;
-end;
-
-// Verificar si un numero es capicua
-
-function EsCapicua(n: Integer): Boolean;
-var
-  aux, inv, dig: Integer;
-begin
-  aux := n;
-  inv := 0;
-
-  while aux > 0 do
-  begin
-    dig := aux mod 10;
-    inv := inv * 10 + dig;
-    aux := aux div 10;
-  end;
-
-  Result := (n = inv);
-end;
-
-// Funcion principal
 
 function Ejercicio1(n: Integer): String;
 var
-  i, num: Integer;
-  res: String;
+  i, num, mayor, suma, cant: Integer;
+  prom: Real;
 begin
-  res := '';
+  mayor := 0;
+  suma := 0;
+  cant := 0;
 
   for i := 1 to n do
   begin
     num := StrToInt(InputBox('Ejercicio 1',
            'Ingrese numero ' + IntToStr(i), ''));
 
-    if DigitosPrimos(num) = True then
-      res := res + IntToStr(num) + ': Digitos primos = Si'
-    else
-      res := res + IntToStr(num) + ': Digitos primos = No';
+    if (num > 50) and (num < 100) then
+    begin
+      if num > mayor then
+        mayor := num;
 
-    if EsCapicua(num) = True then
-      res := res + ', Capicua = Si'
-    else
-      res := res + ', Capicua = No';
-
-    res := res + ' | ';
+      suma := suma + num;
+      cant := cant + 1;
+    end;
   end;
 
-  Result := res;
+  if cant > 0 then
+  begin
+    prom := suma / cant;
+
+    Result := 'Mayor = ' + IntToStr(mayor) +
+              ' Promedio = ' + FloatToStr(prom);
+  end
+  else
+    Result := 'No hay numeros en el rango';
 end;
-
-
 
 
 
   { LLAMADA 1 COPIAR ABAJO }
       Edit2.Text := Ejercicio1(n);
+
+
+
+
+
+
+      
