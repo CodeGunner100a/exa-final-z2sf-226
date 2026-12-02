@@ -1,48 +1,52 @@
 { EJERCICIO 1 COPIAR ABAJO }
 
 
-{ EJERCICIO 1 COPIAR ABAJO }
+{ ---------------------- EJERCICIO DE CADENAS ---------------------- }
 
-
-function Ejercicio1(n: Integer): String;
+    function Ejercicio1a(cad: String): String;
 var
-  i, num, mayor, suma, cant: Integer;
-  prom: Real;
+  i, n, ci: Integer;
+  palabra, salida: String;
 begin
-  mayor := 0;
-  suma := 0;
-  cant := 0;
+  palabra := '';
+  salida := '';
+  ci := 0;
 
-  for i := 1 to n do
+  cad := cad + ' ';
+
+  for i := 1 to Length(cad) do
   begin
-    num := StrToInt(InputBox('Ejercicio 1',
-           'Ingrese numero ' + IntToStr(i), ''));
-
-    if (num > 50) and (num < 100) then
+    if (cad[i] <> ' ') and (cad[i] <> ',') then
+      palabra := palabra + cad[i]
+    else
     begin
-      if num > mayor then
-        mayor := num;
+      if palabra <> '' then
+      begin
+        n := Length(palabra);
 
-      suma := suma + num;
-      cant := cant + 1;
+
+        if n mod 2 = 1 then
+          ci := ci + 1;
+
+
+        if UpCase(palabra[1]) in ['A', 'E', 'I', 'O', 'U'] then
+          salida := salida + palabra + ' = ' +
+            IntToStr(n) + ' letras' + #13#10;
+
+        palabra := '';
+      end;
     end;
   end;
 
-  if cant > 0 then
-  begin
-    prom := suma / cant;
-
-    Result := 'Mayor = ' + IntToStr(mayor) +
-              ' Promedio = ' + FloatToStr(prom);
-  end
-  else
-    Result := 'No hay numeros en el rango';
+  Result := 'Cantidad de palabras impares = ' +
+    IntToStr(ci) + #13#10 + #13#10 +
+    'Palabras que comienzan con vocal:' + #13#10 + salida;
 end;
 
 
 
   { LLAMADA 1 COPIAR ABAJO }
-      Edit2.Text := Ejercicio1(n);
+    ShowMessage(Ejercicio1a(cad));
 
 
 
